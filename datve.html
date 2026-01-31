@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Đặt vé - Khoai & Sâm (Chi đoàn 10/5)</title>
+  <style>
+    :root{--accent:#2b8aef;--bg:#f6f8fb;--card:#ffffff}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,Segoe UI,Roboto,"Noto Sans",Arial; background:var(--bg); margin:0; padding:18px;color:#222}
+    .container{max-width:980px;margin:0 auto}
+    header{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+    .menu-img{width:100%;height:280px;object-fit:cover;border-radius:12px;border:1px solid #eee}
+    h1{margin:0;font-size:20px}
+    .top-row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .small-muted{font-size:13px;color:#666}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:12px}
+    .card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 18px rgba(20,30,50,0.06)}
+    .product{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .product img{width:84px;height:64px;border-radius:8px;object-fit:cover;border:1px solid #f0f0f0}
+    .prod-info h3{margin:0;font-size:16px}
+    .prod-info .price{color:#444;margin-top:6px}
+    .qty{display:flex;align-items:center;gap:8px}
+    input[type="number"]{width:76px;padding:8px;border-radius:6px;border:1px solid #ddd}
+    input[type="text"],input[type="date"],select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #ddd}
+    .summary-title{font-weight:600;margin-bottom:8px}
+    .total{font-size:20px;font-weight:700;color:var(--accent)}
+    .btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+    .btn.secondary{background:#eee;color:#333}
+    .device{font-family:monospace;background:#f0f4ff;padding:8px;border-radius:6px;margin-top:8px;white-space:pre-wrap}
+    .notice{background:#fff7e6;border-left:4px solid #ffb020;padding:10px;border-radius:6px;margin-bottom:10px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    @media (max-width:880px){ .grid{grid-template-columns:1fr} .menu-img{height:180px} }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="top-row">
+        <div>
+          <h1>Đặt vé - Khoai mỡ & Nước sâm (Chi đoàn 10/5)</h1>
+          <div class="small-muted">Khoai mỡ 15k / phần • Sâm 10k / phần</div>
+        </div>
+        <div class="small-muted">Địa điểm: Trường THPT Dương Quang Đông</div>
+      </div>
+
+      <!-- Ảnh menu: upload file lên Replit tên menu.jpg -->
+      <img id="menuImage" class="menu-img" src="menu.jpg" alt="Menu Lý Thường Kiệt — Chi đoàn 10/5" onerror="this.style.display='none'">
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="small-muted">Nếu ảnh không hiện → kiểm tra tên file bạn upload (mặc định: <code>menu.jpg</code>)</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Left: chọn món + form -->
+      <div>
+        <div class="card">
+          <div class="summary-title">Chọn món</div>
+
+          <div class="product">
+            <img src="" alt="Khoai mỡ" id="img-khoai">
+            <div class="prod-info">
+              <h3>Khoai mỡ - Chiên lắc phô mai</h3>
+              <div class="price">15.000₫ / phần</div>
+              <div style="margin-top:8px" class="qty">
+                <label class="small-muted">Số phần:</label>
+                <input type="number" id="qty-khoai" min="0" value="0">
+              </div>
+            </div>
+          </div>
+
+          <div class="product">
+            <img src="" alt="Sâm" id="img-sam">
+            <div class="prod-info">
+              <h3>Nước sâm</h3>
+              <div class="price">10.000₫ / ly</div>
+              <div style="margin-top:8px" class="qty">
+                <label class="small-muted">Số phần:</label>
+                <input type="number" id="qty-sam" min="0" value="0">
+              </div>
+            </div>
+          </div>
+
+          <hr style="margin:12px 0;border:none;border-top:1px solid #f0f0f0">
+
+          <form id="order-form">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+              <div style="flex:1">
+                <label class="small-muted">Họ & tên</label>
+                <input type="text" id="name" placeholder="Ví dụ: Nguyễn Văn A" required>
+              </div>
+              <div style="width:160px">
+                <label class="small-muted">Lớp</label>
+                <input type="text" id="class" placeholder="Ví dụ: 10A1" required>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+              <div style="flex:1">
+                <label class="small-muted">Nơi nhận vé / Ghi chú</label>
+                <input type="text" id="location" placeholder="Ví dụ: Phòng 101, cổng B">
+              </div>
+              <div style="width:200px">
+                <label class="small-muted">Ngày nhận</label>
+                <input type="date" id="pickup-date">
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
+              <div style="flex:1">
+                <label class="small-muted">Thứ (tự động)</label>
+                <input type="text" id="weekday" readonly>
+              </div>
+              <div style="width:180px">
+                <label class="small-muted">Buổi</label>
+                <select id="session">
+                  <option value="Sáng">Sáng</option>
+                  <option value="Chiều">Chiều</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
+              <div class="total" id="total">Tổng: 0₫</div>
+              <button class="btn" type="submit" id="placeBtn">Đặt vé & Mở Zalo</button>
+              <button type="button" id="resetBtn" class="btn secondary">Xóa</button>
+            </div>
+          </form>
+        </div>
+
+        <div style="margin-top:12px" class="notice">
+          Sau khi đặt: trang sẽ mở Zalo và đổ sẵn nội dung đơn. Bạn chọn người nhận (hoặc nhóm) rồi bấm Gửi. (Không gửi tự động).
+        </div>
+      </div>
+
+      <!-- Right: thông tin sau khi đặt + device info -->
+      <div>
+        <div class="card">
+          <div class="summary-title">Thông tin đặt vé</div>
+          <div id="order-summary" class="info-block">
+            Chưa có đơn hàng. Chọn số phần và điền thông tin rồi nhấn <b>Đặt vé & Mở Zalo</b>.
+          </div>
+
+          <div style="margin-top:12px" class="actions">
+            <button id="copySummary" class="btn secondary">Sao chép thông tin đơn</button>
+            <button id="downloadSummary" class="btn secondary">Tải thông tin (.txt)</button>
+            <button id="printSummary" class="btn secondary">In vé</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="summary-title">Thông tin thiết bị (hiển thị cục bộ)</div>
+          <div class="small-muted">Trang chỉ hiển thị thông tin trình duyệt/màn hình mà trình duyệt cho phép.</div>
+          <div id="device-info" class="device">Chưa có thông tin thiết bị.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // GIÁ
+    const PRICE_KHOAI = 15000;
+    const PRICE_SAM = 10000;
+
+    // ảnh sản phẩm (svg placeholder)
+    document.getElementById('img-khoai').src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="100%" height="100%" fill="%23fff8f0"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23889" font-size="16">Khoai mỡ</text></svg>';
+    document.getElementById('img-sam').src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240"><rect width="100%" height="100%" fill="%23f0fff5"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23889" font-size="16">Nước sâm</text></svg>';
+
+    // Elements
+    const qtyKhoai = document.getElementById('qty-khoai');
+    const qtySam = document.getElementById('qty-sam');
+    const totalEl = document.getElementById('total');
+    const form = document.getElementById('order-form');
+    const summary = document.getElementById('order-summary');
+    const deviceInfoEl = document.getElementById('device-info');
+    const copyBtn = document.getElementById('copySummary');
+    const downloadBtn = document.getElementById('downloadSummary');
+    const printBtn = document.getElementById('printSummary');
+    const resetBtn = document.getElementById('resetBtn');
+    const pickupDate = document.getElementById('pickup-date');
+    const weekdayInput = document.getElementById('weekday');
+    const placeBtn = document.getElementById('placeBtn');
+
+    const fmt = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
+
+    function calcTotal(){
+      const k = Number(qtyKhoai.value) || 0;
+      const s = Number(qtySam.value) || 0;
+      const total = k * PRICE_KHOAI + s * PRICE_SAM;
+      totalEl.textContent = 'Tổng: ' + fmt.format(total);
+      return total;
+    }
+
+    // cập nhật thứ từ ngày
+    function updateWeekdayFromDate(){
+      const d = pickupDate.value;
+      if (!d){ weekdayInput.value = ''; return; }
+      const date = new Date(d + 'T00:00:00');
+      const day = date.getDay();
+      const names = ['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+      weekdayInput.value = names[day] || '';
+    }
+
+    (function setDefaultDate(){
+      // Không mặc định ngày để người dùng chọn, nhưng bạn có thể bỏ comment sau để mặc định 2026-05-10
+      // const defaultDate = new Date('2026-05-10'); pickupDate.value = defaultDate.toISOString().slice(0,10); updateWeekdayFromDate();
+    })();
+
+    qtyKhoai.addEventListener('input', calcTotal);
+    qtySam.addEventListener('input', calcTotal);
+    pickupDate.addEventListener('change', updateWeekdayFromDate);
+
+    // device info
+    function getDeviceInfo(){
+      const nav = navigator;
+      const scr = screen || {};
+      const info = {
+        userAgent: nav.userAgent || 'N/A',
+        platform: nav.platform || 'N/A',
+        language: nav.language || 'N/A',
+        screen: (scr.width ? scr.width + 'x' + scr.height : 'N/A') + ' (pixelDepth: ' + (scr.colorDepth||'N/A') + ')',
+        deviceMemory: nav.deviceMemory || 'N/A',
+        cores: nav.hardwareConcurrency || 'N/A',
+        cookiesEnabled: nav.cookieEnabled,
+        online: nav.onLine
+      };
+      return info;
+    }
+
+    function displayDeviceInfo(){
+      const d = getDeviceInfo();
+      const text = [
+        'userAgent: ' + d.userAgent,
+        'platform: ' + d.platform,
+        'language: ' + d.language,
+        'screen: ' + d.screen,
+        'deviceMemory (GB): ' + d.deviceMemory,
+        'CPU cores: ' + d.cores,
+        'cookiesEnabled: ' + d.cookiesEnabled,
+        'online: ' + d.online
+      ].join('\\n');
+      deviceInfoEl.textContent = text;
+    }
+    displayDeviceInfo();
+
+    // submit
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      placeOrderAndOpenZalo();
+    });
+
+    async function placeOrderAndOpenZalo(){
+      const name = document.getElementById('name').value.trim();
+      const cls = document.getElementById('class').value.trim();
+      const loc = document.getElementById('location').value.trim();
+      const dateVal = pickupDate.value;
+      const weekday = weekdayInput.value || '';
+      const session = document.getElementById('session').value;
+      const k = Number(qtyKhoai.value) || 0;
+      const s = Number(qtySam.value) || 0;
+      const total = calcTotal();
+
+      if (!name || !cls){ alert('Vui lòng nhập Họ & tên và Lớp.'); return; }
+      if (k + s <= 0){ alert('Vui lòng chọn ít nhất 1 phần.'); return; }
+
+      let dateTxt = dateVal ? (new Date(dateVal + 'T00:00:00')) : null;
+      let dateFmt = dateTxt ? String(dateTxt.getDate()).padStart(2,'0') + '/' + String(dateTxt.getMonth()+1).padStart(2,'0') + '/' + dateTxt.getFullYear() : '(không đặt ngày)';
+      const bringMsg = `Các bạn ${dateFmt} sẽ đem vé đến bạn — nhanh nhất có thể.`;
+
+      const order = {
+        name, cls, loc, date: dateFmt, weekday, session,
+        qty: {khoai: k, sam: s},
+        total: total,
+        device: getDeviceInfo()
+      };
+
+      // hiển thị tóm tắt
+      renderSummary(order, bringMsg);
+
+      // lưu localStorage
+      try {
+        const all = JSON.parse(localStorage.getItem('orders')||'[]');
+        all.push({order, created: new Date().toISOString()});
+        localStorage.setItem('orders', JSON.stringify(all));
+      } catch(e){ /* ignore */ }
+
+      // mở Zalo với nội dung sẵn
+      const zaloMessage = `
+📌 ĐƠN ĐẶT VÉ
+Tên: ${order.name}
+Lớp: ${order.cls}
+
+🍠 Khoai mỡ: ${order.qty.khoai} phần
+🥤 Nước sâm: ${order.qty.sam} phần
+💰 Tổng tiền: ${fmt.format(order.total)}
+
+📍 Nơi nhận: ${order.loc || '(không)'}
+🕒 Thời gian: ${order.weekday} — Buổi ${order.session}
+${bringMsg}
+
+--- (Thiết bị: ${order.device.platform} | ${order.device.language})
+`;
+      openZaloShare(zaloMessage);
+    }
+
+    function renderSummary(order, bringMsg){
+      const k = order.qty.khoai, s = order.qty.sam;
+      summary.innerHTML = `
+        <div><b>Người đặt:</b> ${escapeHtml(order.name)} — Lớp ${escapeHtml(order.cls)}</div>
+        <div><b>Nơi nhận / Ghi chú:</b> ${escapeHtml(order.loc || '(không)')}</div>
+        <div><b>Ngày nhận:</b> ${escapeHtml(order.date)} (${escapeHtml(order.weekday)}), Buổi: ${escapeHtml(order.session)}</div>
+        <hr>
+        <div><b>Sản phẩm:</b></div>
+        <div>• Khoai mỡ: ${k} phần × ${formatK(PRICE_KHOAI)} = ${fmt.format(k*PRICE_KHOAI)}</div>
+        <div>• Nước sâm: ${s} phần × ${formatK(PRICE_SAM)} = ${fmt.format(s*PRICE_SAM)}</div>
+        <hr>
+        <div class="total">Tổng thanh toán: ${fmt.format(order.total)}</div>
+        <div style="margin-top:10px;font-weight:600;color:#0a6">${bringMsg}</div>
+        <div style="margin-top:8px" class="small-muted">Thông tin thiết bị (hiển thị cục bộ):</div>
+        <pre class="device">${escapeHtml(JSON.stringify(order.device, null, 2))}</pre>
+      `;
+    }
+
+    function openZaloShare(text){
+      const zaloUrl = 'https://zalo.me/share?text=' + encodeURIComponent(text);
+      window.open(zaloUrl, '_blank');
+    }
+
+    // copy & download & print
+    copyBtn.addEventListener('click', function(){
+      const text = summary.innerText || summary.textContent;
+      navigator.clipboard?.writeText(text).then(()=> alert('Đã sao chép thông tin đơn vào clipboard.'), ()=> alert('Không thể sao chép tự động.'));
+    });
+
+    downloadBtn.addEventListener('click', function(){
+      const text = summary.innerText || summary.textContent;
+      const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `don_hang_${(new Date()).toISOString().slice(0,19).replace(/[:T]/g,'_')}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    printBtn.addEventListener('click', function(){
+      // mở cửa sổ in chỉ với nội dung tóm tắt
+      const w = window.open('', '_blank');
+      w.document.write('<pre style="font-family:Arial;white-space:pre-wrap;">' + escapeHtml(summary.innerText || summary.textContent) + '</pre>');
+      w.document.close();
+      w.print();
+    });
+
+    // reset
+    resetBtn.addEventListener('click', function(){
+      qtyKhoai.value = 0; qtySam.value = 0;
+      document.getElementById('name').value = '';
+      document.getElementById('class').value = '';
+      document.getElementById('location').value = '';
+      pickupDate.value = '';
+      weekdayInput.value = '';
+      calcTotal();
+      summary.innerHTML = 'Chưa có đơn hàng. Chọn số phần và điền thông tin rồi nhấn <b>Đặt vé & Mở Zalo</b>.';
+    });
+
+    // helpers
+    function formatK(n){
+      if (n >= 1000 && n % 1000 === 0) return (n/1000) + 'k';
+      if (n >= 1000) return Math.round(n/1000) + 'k';
+      return n + '₫';
+    }
+    function escapeHtml(s){
+      return (s+'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    }
+
+    // init
+    calcTotal();
+  </script>
+</body>
+</html>
